@@ -1,0 +1,105 @@
+{
+    "info": {
+        "name": "Inventory Management API",
+        "description": "Postman collection for Inventory and Data Management System",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:5000"
+        },
+        {
+            "key": "productId",
+            "value": "6afff52a4d5ab36ce9842431"
+        }
+    ],
+    "item": [
+        {
+            "name": "Create Product",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"Wireless Mouse\",\n    \"sku\": \"MOUSE101\",\n    \"category\": \"Electronics\",\n    \"price\": 1500,\n    \"quantity\": 10,\n    \"reorderLevel\": 5,\n    \"supplier\": \"ABC Electronics\"\n}"
+                },
+                "url": "{{baseUrl}}/api/products"
+            }
+        },
+        {
+            "name": "Get All Products",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/products"
+            }
+        },
+        {
+            "name": "Get Product By ID",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+            }
+        },
+        {
+            "name": "Update Product",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"price\": 1800,\n    \"quantity\": 15\n}"
+                },
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+            }
+        },
+        {
+            "name": "Restock Product",
+            "request": {
+                "method": "PATCH",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"action\": \"restock\",\n    \"quantity\": 5\n}"
+                },
+                "url": "{{baseUrl}}/api/products/{{productId}}/stock"
+            }
+        },
+        {
+            "name": "Delete Product",
+            "request": {
+                "method": "DELETE",
+                "url": "{{baseUrl}}/api/products/{{productId}}"
+            }
+        },
+        {
+            "name": "Low Stock Report",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/products/low-stock"
+            }
+        },
+        {
+            "name": "Category Summary",
+            "request": {
+                "method": "GET",
+                "url": "{{baseUrl}}/api/products/summary"
+            }
+        }
+    ]
+}
